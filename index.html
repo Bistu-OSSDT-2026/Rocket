@@ -3,98 +3,169 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rocket - 轻量级Web应用</title>
+    <title>Rocket 星际火箭探索小游戏</title>
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: Arial, sans-serif; }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #050020;
+            color: #fff;
+            font-family: "Microsoft Yahei", sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* 星空背景 */
+        .star-bg {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+        .star {
+            position: absolute;
+            background: #ffffff;
+            border-radius: 50%;
+            animation: twinkle 3s infinite alternate;
+        }
+        @keyframes twinkle {
+            0% { opacity: 0.3; }
+            100% { opacity: 1; }
+        }
+
+        /* 导航栏（带hover效果，对应仓库#3修复需求） */
         nav {
-            background-color: #333;
-            color: white;
-            padding: 15px 30px;
             display: flex;
-            justify-content: space-between;
-            align-items: center;
+            justify-content: center;
+            gap: 40px;
+            padding: 24px 0;
+            background: rgba(20, 10, 60, 0.6);
         }
-        .logo { font-size: 24px; font-weight: bold; }
-        .nav-links { display: flex; gap: 20px; }
-        .nav-links a { color: white; text-decoration: none; }
-        .nav-links a:hover {
-    color: #007bff;
-    transition: color 0.3s;
-}
-        .hero {
-            text-align: center;
-            padding: 80px 20px;
-            background-color: #f5f5f5;
-        }
-        .hero h1 { font-size: 48px; margin-bottom: 20px; color: #333; }
-        .hero p { font-size: 18px; color: #666; margin-bottom: 30px; }
-        .btn {
-            display: inline-block;
-            padding: 12px 30px;
-            background-color: #007bff;
-            color: white;
+        nav a {
+            color: #cce0ff;
             text-decoration: none;
-            border-radius: 5px;
+            font-size: 18px;
+            padding: 8px 16px;
+            border-radius: 6px;
+            transition: all 0.3s ease;
         }
-        .features {
-            max-width: 1000px;
+        /* hover交互效果（项目PR#3核心修改） */
+        nav a:hover {
+            background: #2468ff;
+            color: #fff;
+            box-shadow: 0 0 12px #2468ff;
+        }
+
+        /* 主容器 */
+        .container {
+            max-width: 1200px;
             margin: 60px auto;
-            display: flex;
-            gap: 30px;
+            text-align: center;
             padding: 0 20px;
         }
-        .feature {
-            flex: 1;
-            padding: 30px;
-            background-color: #f9f9f9;
-            border-radius: 8px;
-            text-align: center;
+        h1 {
+            font-size: 48px;
+            color: #73c9ff;
+            margin-bottom: 30px;
         }
-        .feature h3 { margin-bottom: 15px; color: #333; }
-        .feature p { color: #666; line-height: 1.6; }
-        footer {
-            text-align: center;
+        .rocket-box {
+            margin: 40px 0;
+        }
+        .rocket {
+            width: 180px;
+            animation: float 4s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%,100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        .desc {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #b8ccf0;
+            max-width: 700px;
+            margin: 0 auto 40px;
+        }
+        .info-card {
+            background: rgba(30, 15, 80, 0.5);
             padding: 30px;
-            background-color: #333;
-            color: white;
-            margin-top: 60px;
+            border-radius: 12px;
+            border: 1px solid #3060b0;
+        }
+        footer {
+            margin-top: 80px;
+            padding: 20px;
+            text-align: center;
+            color: #8899bb;
+            font-size: 14px;
         }
     </style>
 </head>
 <body>
-    <nav>
-        <div class="logo">🚀 Rocket</div>
-        <div class="nav-links">
-            <a href="#home">首页</a>
-            <a href="#features">功能</a>
-            <a href="#about">关于</a>
-        </div>
-    </nav>
+<!-- 星空背景生成 -->
+<div class="star-bg" id="starBox"></div>
 
-    <section class="hero">
-        <h1>欢迎使用 Rocket</h1>
-        <p>一个轻量级的Web应用项目，用于开源软件开发课程实践</p>
-        <a href="#features" class="btn">了解更多</a>
-    </section>
+<!-- 导航栏（hover交互） -->
+<nav>
+    <a href="#home">游戏首页</a>
+    <a href="#intro">项目介绍</a>
+    <a href="#run">运行教程</a>
+    <a href="https://github.com/Bistu-OSSDT-2026/Rocket">仓库地址</a>
+</nav>
 
-    <section class="features" id="features">
-        <div class="feature">
-            <h3>📄 基础网页</h3>
-            <p>提供完整的HTML页面框架，包含导航栏和主内容区域</p>
+<!-- 主内容区 -->
+<div class="container" id="home">
+    <h1>Rocket 星际火箭探索小游戏</h1>
+    <div class="rocket-box">
+        <!-- 简易火箭文本图形，可替换图片素材 -->
+        <div class="rocket">
+            🚀
         </div>
-        <div class="feature">
-            <h3>🐍 Python后端</h3>
-            <p>使用Python构建简单的后端服务，支持基础路由功能</p>
-        </div>
-        <div class="feature">
-            <h3>👥 团队协作</h3>
-            <p>基于GitHub Flow的开发流程，支持多人协作开发</p>
-        </div>
-    </section>
+    </div>
+    <p class="desc">
+        本项目是轻量化网页互动小游戏，主体代码由HTML+CSS实现（占比99%），配套极简Python本地启动脚本。
+        包含星空动态背景、悬浮导航特效、火箭浮动动画，适配课程开源开发实践需求，开源协议为MIT。
+    </p>
+    <div class="info-card" id="intro">
+        <h2>项目信息</h2>
+        <p>仓库地址：https://github.com/Bistu-OSSDT-2026/Rocket</p>
+        <p>开发团队：Team-3</p>
+        <p>开源协议：MIT License</p>
+        <p>修改记录：fix: 为导航栏链接添加hover效果 #3</p>
+    </div>
 
-    <footer>
-        <p>&copy; 2026 Rocket Team. 开源软件开发课程实践项目</p>
-    </footer>
+    <div class="info-card" id="run" style="margin-top:30px;">
+        <h2>本地运行方式</h2>
+        <p>1. 克隆仓库至本地文件夹</p>
+        <p>2. 运行配套Python简易服务脚本</p>
+        <p>3. 自动打开浏览器加载本index.html游戏页面</p>
+    </div>
+</div>
+
+<footer>
+    © 2026 Team-3 | Bistu-OSSDT-2026/Rocket 开源课程项目
+</footer>
+
+<script>
+    // 动态生成星空小点
+    const starBox = document.getElementById('starBox');
+    function createStar() {
+        const star = document.createElement('div');
+        star.className = 'star';
+        // 随机大小、位置、闪烁延迟
+        let size = Math.random() * 3 + 1;
+        star.style.width = size + 'px';
+        star.style.height = size + 'px';
+        star.style.left = Math.random() * 100 + '%';
+        star.style.top = Math.random() * 100 + '%';
+        star.style.animationDelay = Math.random() * 3 + 's';
+        starBox.appendChild(star);
+    }
+    // 生成200颗星星
+    for(let i=0;i<200;i++) createStar();
+</script>
 </body>
 </html>
